@@ -1,0 +1,8 @@
+# Experiment 0033, H2. Declared state of this repository's fullsend install.
+version: 1
+defaults:
+  inference:
+    auth: openai-api-key
+github:
+  repos:
+    - name: fullsend-day-of-learning/installer-target
