@@ -3,11 +3,8 @@
 # branch, a tag, a pull request and workflow_dispatch, and compare the results.
 name: h1-mint
 
+# H1 is done: manual runs only, so later pushes do not repeat it.
 on:
-  push:
-    branches: ['**']
-    tags: ['**']
-  pull_request:
   workflow_dispatch:
 
 permissions:

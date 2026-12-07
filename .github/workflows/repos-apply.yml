@@ -1,0 +1,26 @@
+# Experiment 0033, H2. Stand-in for the managed caller workflow of ADR 0101:
+# after a merge that changes repos.yaml, apply it under installer/write.
+name: repos-apply
+
+on:
+  push:
+    branches: [main]
+    paths: [repos.yaml]
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: repos-apply
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    uses: fullsend-day-of-learning/installer-host/.github/workflows/reusable-repos-apply.yml@main
+    with:
+      mint_url: ${{ vars.MINT_URL }}
+      level: write
+      repos: '["installer-target"]'
+      case: H2 apply
+      mode: apply
