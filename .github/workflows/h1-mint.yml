@@ -1,0 +1,56 @@
+# Experiment 0033, H1a-H1c. Each job asks the mint for an installer token
+# from one stand-in workflow. Run it on a push to main, a push to another
+# branch, a tag, a pull request and workflow_dispatch, and compare the results.
+name: h1-mint
+
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  apply-write:
+    uses: fullsend-day-of-learning/installer-host/.github/workflows/reusable-repos-apply.yml@main
+    with:
+      mint_url: ${{ vars.MINT_URL }}
+      level: write
+      repos: '["installer-target"]'
+      case: H1a/H1b apply write
+
+  dispatch-write:
+    uses: fullsend-day-of-learning/installer-host/.github/workflows/reusable-dispatch.yml@main
+    with:
+      mint_url: ${{ vars.MINT_URL }}
+      level: write
+      repos: '["installer-target"]'
+      case: H1a dispatch write
+
+  apply-write-other-repo:
+    uses: fullsend-day-of-learning/installer-host/.github/workflows/reusable-repos-apply.yml@main
+    with:
+      mint_url: ${{ vars.MINT_URL }}
+      level: write
+      repos: '["installer-other"]'
+      case: H1c apply write for other repo
+
+  apply-read:
+    uses: fullsend-day-of-learning/installer-host/.github/workflows/reusable-repos-apply.yml@main
+    with:
+      mint_url: ${{ vars.MINT_URL }}
+      level: read
+      repos: '["installer-target"]'
+      case: read level (apply)
+
+  dispatch-read:
+    uses: fullsend-day-of-learning/installer-host/.github/workflows/reusable-dispatch.yml@main
+    with:
+      mint_url: ${{ vars.MINT_URL }}
+      level: read
+      repos: '["installer-target"]'
+      case: read level (dispatch)
