@@ -5,5 +5,15 @@ defaults:
   inference:
     auth: openai-api-key
 github:
+  fullsend_ref: v0.58.0
   repos:
     - name: fullsend-day-of-learning/installer-target
+      config:
+        # Restored by hand from scaffold PR #3: the first apply wrote this
+        # block in the job only, and the job discarded it.
+        trace_context:
+          installation_id: ad0428124034a0291edf5b5b2b3e4578
+          signing_key:
+            secret: FULLSEND_TRACE_SIGNING_KEY
+          verification_keys:
+            active: qF2ZHGMLnklGplIawGP5gDYFrg5hxYd5Sogugf3VRwE=
