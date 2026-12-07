@@ -1,7 +1,6 @@
 # Experiment 0033, H2. Declared state of this repository's fullsend install.
 version: 1
 defaults:
-  signoff: true
   inference:
     auth: openai-api-key
 github:
