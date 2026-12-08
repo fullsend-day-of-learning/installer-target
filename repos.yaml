@@ -1,4 +1,4 @@
-# Experiment 0033, H2. Declared state of this repository's fullsend install.
+# Experiment 0033, H2 and H3. Declared state of this repository's fullsend install.
 version: 1
 defaults:
   inference:
