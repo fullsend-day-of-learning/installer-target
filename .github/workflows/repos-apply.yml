@@ -22,6 +22,7 @@ jobs:
       mint_url: ${{ vars.MINT_URL }}
       level: write
       repos: '["installer-target"]'
-      case: H3 apply
+      case: H6 apply without key
       mode: apply
       writeback: true
+      supply_key: false
