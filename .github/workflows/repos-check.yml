@@ -1,0 +1,48 @@
+# Experiment 0033, H6. Stand-in for the managed caller workflow of ADR 0101:
+# the dry run on a pull request, and the drift check (here run by hand).
+name: repos-check
+
+on:
+  pull_request:
+    paths: [repos.yaml]
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [status, dryrun]
+        default: status
+      level:
+        type: choice
+        options: [read, readns]
+        default: read
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  pr:
+    if: github.event_name == 'pull_request'
+    strategy:
+      fail-fast: false
+      matrix:
+        level: [read, readns]
+    uses: fullsend-day-of-learning/installer-host/.github/workflows/reusable-repos-apply.yml@main
+    with:
+      mint_url: ${{ vars.MINT_URL }}
+      level: ${{ matrix.level }}
+      repos: '["installer-target"]'
+      case: H6 dry run
+      mode: dryrun
+
+  manual:
+    if: github.event_name == 'workflow_dispatch'
+    uses: fullsend-day-of-learning/installer-host/.github/workflows/reusable-repos-apply.yml@main
+    with:
+      mint_url: ${{ vars.MINT_URL }}
+      level: ${{ inputs.level }}
+      repos: '["installer-target"]'
+      case: H6 ${{ inputs.mode }}
+      mode: ${{ inputs.mode }}
