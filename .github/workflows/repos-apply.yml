@@ -7,9 +7,13 @@ on:
     branches: [main]
     paths: [repos.yaml]
 
+# The reusable workflow also holds the H6 check job. GitHub checks the
+# permissions of each job in it, also of a skipped job.
 permissions:
   id-token: write
   contents: read
+  pull-requests: write
+  issues: write
 
 concurrency:
   group: repos-apply
