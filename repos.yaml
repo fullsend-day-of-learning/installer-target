@@ -6,6 +6,7 @@ defaults:
         auth: openai-api-key
 github:
     fullsend_ref: v0.58.0
+    app_set: h6-dry-run-only
     repos:
         - name: fullsend-day-of-learning/installer-target
           config:
