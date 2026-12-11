@@ -1,0 +1,4 @@
+# Experiment 0033 H4: repos.yaml and the managed workflows need a code owner.
+/repos.yaml @fullsend-day-of-learning/installer-owners
+/.github/CODEOWNERS @fullsend-day-of-learning/installer-owners
+/.github/workflows/ @fullsend-day-of-learning/installer-owners

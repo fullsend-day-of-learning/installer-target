@@ -5,7 +5,7 @@ name: repos-apply
 on:
   push:
     branches: [main]
-    paths: [repos.yaml]
+    paths: [repos.yaml, .h4/run]
 
 # The reusable workflow also holds the H6 check job. GitHub checks the
 # permissions of each job in it, also of a skipped job.
@@ -26,7 +26,9 @@ jobs:
       mint_url: ${{ vars.MINT_URL }}
       level: write
       repos: '["installer-target"]'
-      case: H6 apply without key
-      mode: apply
+      # H4: set H4_MODE=protect to run the protection probe on an "h4-run" push.
+      case: ${{ vars.H4_CASE || 'H6 apply without key' }}
+      mode: ${{ vars.H4_MODE || 'apply' }}
+      probe_pr: ${{ vars.H4_PROBE_PR }}
       writeback: true
       supply_key: false
